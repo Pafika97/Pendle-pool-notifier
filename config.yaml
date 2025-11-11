@@ -1,0 +1,29 @@
+
+# Poll every 5 minutes
+poll_interval_sec: 300
+
+# On the very first run, seed the current pools into the database without sending alerts.
+# Set to false if you want to receive alerts for everything discovered on the first run.
+suppress_initial_blast: true
+
+providers:
+  defillama:
+    enabled: true
+
+  # OPTIONAL: Add official/subgraph endpoints when available.
+  # Example template (disabled by default):
+  # graphql:
+  #   enabled: false
+  #   headers:
+  #     Content-Type: application/json
+  #   endpoints:
+  #     - endpoint: "https://api.thegraph.com/subgraphs/name/pendle-finance/pendle-v2-arbitrum"
+  #       id_field: "id"
+  #       query: |
+  #         query {
+  #           markets(first: 1000, orderBy: createdAt, orderDirection: desc) {
+  #             id
+  #             name
+  #             address
+  #           }
+  #         }
